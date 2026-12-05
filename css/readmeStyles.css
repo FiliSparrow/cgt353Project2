@@ -131,10 +131,6 @@ code {
   padding: 24px 0 32px;
   color: var(--on-sky);
 }
-.readme-header .eyebrow {
-  margin: 0 0 8px;
-  color: var(--on-sky-muted);
-}
 .readme-header h1 {
   margin: 0;
   font-size: 2.99rem;
