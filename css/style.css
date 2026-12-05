@@ -11,9 +11,8 @@
      7. Dialogs (How to play, confirmations)
      8. Home page sections
      9. Readme page
-    10. Footer
-    11. Responsive breakpoints (tablet ≤1279px, phone ≤767px)
-    12. Reduced motion
+    10. Responsive breakpoints (tablet ≤1279px, phone ≤767px)
+    11. Reduced motion
    ========================================================================== */
 
 /* 1. Fonts ---------------------------------------------------------------- */
@@ -830,28 +829,7 @@ kbd {
   color: var(--ink-muted) !important;
 }
 
-/* 10. Footer -------------------------------------------------------------- */
-.site-footer {
-  width: 100%;
-  padding: var(--space-5) var(--space-7);
-  border-top: 1px solid var(--sky-border);
-  background: rgba(10, 15, 33, 0.92);
-  color: var(--on-sky-muted);
-  font-size: var(--text-secondary);
-}
-.site-footer p {
-  max-width: var(--vp-wide);
-  margin: 0 auto;
-}
-.site-footer p + p {
-  margin-top: var(--space-1);
-}
-.site-footer a {
-  color: var(--on-sky);
-  text-underline-offset: 3px;
-}
-
-/* 11. Responsive ---------------------------------------------------------- */
+/* 10. Responsive ---------------------------------------------------------- */
 
 /* Tablet and small laptops (768–1279px): cards become a 3 × 2 grid,
    the "How it works" steps keep three columns but tighten up */
@@ -944,15 +922,12 @@ kbd {
     padding-block: var(--space-7);
   }
 
-  .site-footer {
-    padding: var(--space-5) var(--space-4);
-  }
   dialog {
     padding: var(--space-5);
   }
 }
 
-/* 12. Reduced motion: keep every state change, drop the movement */
+/* 11. Reduced motion: keep every state change, drop the movement */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

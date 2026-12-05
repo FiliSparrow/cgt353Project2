@@ -11,8 +11,7 @@
      4. Header
      5. Cards (one per README section)
      6. Lists and table: prompts, bullets, breakpoints, decisions, requirements
-     7. Footer
-     8. Responsive
+     7. Responsive
    ========================================================================== */
 
 /* 1. Fonts and colours ---------------------------------------------------- */
@@ -279,16 +278,7 @@ code {
   color: var(--ink-muted);
 }
 
-/* 7. Footer --------------------------------------------------------------- */
-.readme-footer {
-  padding: 24px 0 40px;
-  color: var(--on-sky-muted);
-}
-.readme-footer p {
-  margin: 0;
-}
-
-/* 8. Responsive ----------------------------------------------------------- */
+/* 7. Responsive ----------------------------------------------------------- */
 /* Tablet: slightly smaller headings */
 @media (max-width: 1279.98px) {
   .readme-header h1 {
