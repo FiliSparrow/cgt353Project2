@@ -61,15 +61,19 @@
   const chime = new Audio("audio/chime.wav");
   chime.preload = "auto";
 
-  /* The sky uses the game positions (gx, gy) with some room around them */
+  /* The sky uses the game positions (gx, gy) with some room around them.
+     Constellations traced from an artwork picture bring their own frame
+     (in the picture's pixels) so the stars line up with the artwork. */
   const xs = data.stars.map(function (s) { return s.gx; });
   const ys = data.stars.map(function (s) { return s.gy; });
-  const box = {
-    x: Math.min.apply(null, xs) - 10,
-    y: Math.min.apply(null, ys) - 16,   /* extra room on top for the title */
-    w: Math.max.apply(null, xs) - Math.min.apply(null, xs) + 20,
-    h: Math.max.apply(null, ys) - Math.min.apply(null, ys) + 26
-  };
+  const box = data.frame
+    ? { x: data.frame[0], y: data.frame[1], w: data.frame[2], h: data.frame[3] }
+    : {
+        x: Math.min.apply(null, xs) - 10,
+        y: Math.min.apply(null, ys) - 16,   /* extra room on top for the title */
+        w: Math.max.apply(null, xs) - Math.min.apply(null, xs) + 20,
+        h: Math.max.apply(null, ys) - Math.min.apply(null, ys) + 26
+      };
   svg.setAttribute("viewBox", [box.x, box.y, box.w, box.h].join(" "));
   svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
 
@@ -107,6 +111,20 @@
     }));
   }
   svg.appendChild(background);
+
+  /* The artwork (if any) sits under everything else and fades in when
+     the constellation is complete */
+  if (data.art) {
+    svg.appendChild(el("image", {
+      class: "sky-art",
+      href: data.art.src,
+      x: data.art.x,
+      y: data.art.y,
+      width: data.art.w,
+      height: data.art.h,
+      "aria-hidden": "true"
+    }));
+  }
 
   /* Layers: lines sit under the stars so the stars stay clickable */
   const linkLayer = el("g", { "aria-hidden": "true" });

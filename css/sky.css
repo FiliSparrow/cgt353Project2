@@ -539,3 +539,15 @@
   }
 }
 
+
+/* 10. Artwork overlay ------------------------------------------------------
+   Constellations traced from a picture show that picture once complete.
+   It fades in together with the name. */
+.sky-art {
+  opacity: 0;
+  pointer-events: none;
+}
+.sky.is-complete .sky-art {
+  opacity: 0.9;
+  transition: opacity var(--motion-300) var(--ease-out) var(--motion-300);
+}

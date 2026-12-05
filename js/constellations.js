@@ -43,16 +43,28 @@ const CONSTELLATIONS = {
   },
   "canis-major": {
     num: "III", name: "Canis Major", title: "The Great Dog",
+    /* Positions come from the artwork picture (pixels ÷ 10); art is placed in the same space */
+    art: { src: "images/canis-major-art.png", x: 19.6, y: 15.6, w: 75.8, h: 60.1 },
+    frame: [15.6, 1, 83.8, 77.7],
     stars: [
-      { name: "Sirius", x: 58.9, y: 16.5, gx: 58.9, gy: 16.5, mag: -1.46, color: "white" },
-      { name: "Mirzam", x: 87.0, y: 23.3, gx: 87.0, gy: 23.3, mag: 2.0, color: "blue" },
-      { name: "Muliphein", x: 35.6, y: 10.5, gx: 35.6, gy: 10.5, mag: 4.1, color: "blue" },
-      { name: "Wezen", x: 29.7, y: 69.4, gx: 29.7, gy: 69.4, mag: 1.8, color: "yellow" },
-      { name: "Adhara", x: 42.0, y: 83.5, gx: 42.0, gy: 83.5, mag: 1.5, color: "blue" },
-      { name: "Aludra", x: 10.0, y: 85.3, gx: 10.0, gy: 85.3, mag: 2.5, color: "blue" },
-      { name: "Furud", x: 90.0, y: 89.5, gx: 90.0, gy: 89.5, mag: 3.0, color: "blue" }
+      { name: "Sirius", x: 66.0, y: 38.0, gx: 71.15, gy: 37.63, mag: -1.46, color: "white" },
+      { name: "Muliphein", x: 75.2, y: 22.9, gx: 79.03, gy: 24.77, mag: 4.1, color: "blue" },
+      { name: "Theta Canis Majoris", x: 87.4, y: 26.9, gx: 89.42, gy: 28.16, mag: 4.1, color: "orange" },
+      { name: "Nu² Canis Majoris", x: 69.0, y: 50.2, gx: 73.75, gy: 48.05, mag: 3.9, color: "orange" },
+      { name: "Mirzam", x: 83.3, y: 48.0, gx: 85.91, gy: 46.17, mag: 2.0, color: "blue" },
+      { name: "Xi¹ Canis Majoris", x: 90.0, y: 51.3, gx: 91.65, gy: 49.0, mag: 4.3, color: "blue" },
+      { name: "Nu³ Canis Majoris", x: 78.0, y: 55.7, gx: 81.4, gy: 52.75, mag: 4.4, color: "orange" },
+      { name: "Wezen", x: 37.7, y: 45.9, gx: 47.06, gy: 44.37, mag: 1.8, color: "yellow" },
+      { name: "Omega Canis Majoris", x: 29.7, y: 45.5, gx: 40.17, gy: 44.07, mag: 3.9, color: "blue" },
+      { name: "Tau Canis Majoris", x: 18.6, y: 49.9, gx: 30.71, gy: 47.81, mag: 4.4, color: "blue" },
+      { name: "Aludra", x: 10.0, y: 46.5, gx: 23.4, gy: 44.95, mag: 2.5, color: "blue" },
+      { name: "Adhara", x: 29.5, y: 61.8, gx: 40.02, gy: 57.93, mag: 1.5, color: "blue" },
+      { name: "Sigma Canis Majoris", x: 20.8, y: 67.3, gx: 32.65, gy: 62.7, mag: 3.5, color: "orange" },
+      { name: "Furud", x: 17.8, y: 76.8, gx: 30.03, gy: 70.75, mag: 3.0, color: "blue" },
+      { name: "Kappa Canis Majoris", x: 27.7, y: 68.5, gx: 38.54, gy: 63.7, mag: 3.9, color: "blue" },
+      { name: "Omicron¹ Canis Majoris", x: 28.4, y: 77.1, gx: 39.14, gy: 71.04, mag: 3.9, color: "orange" }
     ],
-    edges: [["Mirzam", "Sirius"], ["Sirius", "Muliphein"], ["Sirius", "Wezen"], ["Wezen", "Adhara"], ["Adhara", "Furud"], ["Wezen", "Aludra"]]
+    edges: [["Aludra", "Tau Canis Majoris"], ["Tau Canis Majoris", "Omega Canis Majoris"], ["Omega Canis Majoris", "Wezen"], ["Wezen", "Sirius"], ["Wezen", "Adhara"], ["Adhara", "Sigma Canis Majoris"], ["Sigma Canis Majoris", "Furud"], ["Kappa Canis Majoris", "Omicron¹ Canis Majoris"], ["Sirius", "Muliphein"], ["Muliphein", "Theta Canis Majoris"], ["Sirius", "Nu² Canis Majoris"], ["Nu² Canis Majoris", "Mirzam"], ["Mirzam", "Xi¹ Canis Majoris"], ["Nu² Canis Majoris", "Nu³ Canis Majoris"]]
   },
   "capricornus": {
     num: "IV", name: "Capricornus", title: "The Sea-Goat",
