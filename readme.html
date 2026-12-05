@@ -141,7 +141,120 @@
 			<p>[Describe what you fixed]</p>
 		</section>
 
-		<!-- 7. REFLECTION -->
+		<!-- 7. REQUIREMENTS -->
+		<section class="card">
+			<h2>How the project meets the requirements</h2>
+			<table class="requirements">
+				<thead>
+					<tr>
+						<th scope="col">Requirement</th>
+						<th scope="col">How the site meets it</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">Six distinct animated interactions</th>
+						<td>
+							<ol>
+								<li>The cards deal onto the home page one after another.</li>
+								<li>A clicked card flips and grows, then opens its page.</li>
+								<li>A star fades from gold to its real colour when selected.</li>
+								<li>Each correct line draws itself from star to star.</li>
+								<li>A wrong pair shakes the star, and a message slides up and leaves on its own.</li>
+								<li>On completion, the lines brighten and the artwork and name fade in.</li>
+								<li>&ldquo;Read the full myth&rdquo; expands and collapses.</li>
+								<li>The How to play and Start over pop-ups fade and rise in and out.</li>
+								<li>The phone menu drops down.</li>
+							</ol>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Four distinct interactive effects</th>
+						<td>
+							<ol>
+								<li>Cards lift and their frames turn gold.</li>
+								<li>Stars grow and show a tooltip with their name, colour and brightness.</li>
+								<li>A dashed guide line follows the pointer from the selected star.</li>
+								<li>Hint dims finished stars and makes the next one glow.</li>
+								<li>Nav links get an underline.</li>
+								<li>The Hint and Sound buttons fill in when switched on.</li>
+							</ol>
+							<p>Every effect also works with keyboard focus or a tap, not only hover.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Responsive design and media queries</th>
+						<td>
+							<ul>
+								<li>Two breakpoints, at 1280px and 768px, that change the layout, not just the text size.</li>
+								<li>Cards go from one row (desktop) to a 3 &times; 2 grid (tablet) to one column (phone).</li>
+								<li>The information panel moves from beside the sky to underneath it.</li>
+								<li>On phones, the nav becomes a menu button and the toolbar buttons show icons only.</li>
+								<li>On phones, the sky becomes square (taller for Orion) and Hydra&rsquo;s sky scrolls sideways.</li>
+								<li>Tested at 375px, 768px and 1280px, with no sideways scrolling.</li>
+							</ul>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">AI-supported planning, evaluation and readme.html</th>
+						<td>
+							<ul>
+								<li>The AI tool used</li>
+								<li>The prompts used</li>
+								<li>A summary of the AI&rsquo;s recommendations</li>
+								<li>How I evaluated those recommendations</li>
+								<li>What I accepted, modified or rejected, and why</li>
+								<li>What I learned (Reflection)</li>
+							</ul>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Functionality, usability and accessibility</th>
+						<td>
+							<ul>
+								<li>JavaScript runs the game: correct and wrong pairs, Hint, Undo, Start over and sound on/off.</li>
+								<li>Start over asks for confirmation and names the constellation.</li>
+								<li>Progress is saved between visits.</li>
+								<li>How to play opens on the first visit and from the nav and toolbar.</li>
+								<li>Every star is a keyboard button (Tab, Enter, Esc).</li>
+								<li>A screen reader announces each move.</li>
+								<li>Tapping selects the nearest star.</li>
+								<li>Pop-ups keep focus inside and return it when closed.</li>
+								<li>The &ldquo;reduce motion&rdquo; setting is respected.</li>
+								<li>Text colours pass WCAG AA contrast.</li>
+								<li>The HTML, CSS and JavaScript files have comments explaining each section.</li>
+							</ul>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Visual design and presentation</th>
+						<td>
+							<ul>
+								<li>A consistent night-sky look with cream panels.</li>
+								<li>Gold tarot-style cards for each constellation.</li>
+								<li>Two matching fonts: Fraunces for headings, Source Sans 3 for text.</li>
+								<li>Constellation artwork that fades in on completion.</li>
+								<li>A night-sky photo from Unsplash as the background.</li>
+							</ul>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Navigation and files</th>
+						<td>
+							<ul>
+								<li>Every page has the same nav: Home, How to play and Readme.</li>
+								<li>The six constellation pages open from the cards on the home page and at the bottom of each constellation page.</li>
+								<li>Files are organized into css, js, images, audio and fonts folders.</li>
+								<li>Filenames are clear and lowercase, such as orion.html and cygnus-art.png.</li>
+								<li>All links are relative, so the site works on the course server.</li>
+							</ul>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<!-- 8. REFLECTION -->
 		<section class="card">
 			<h2>Reflection</h2>
 			<p>[What you learned]</p>

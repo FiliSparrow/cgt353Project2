@@ -10,7 +10,7 @@
      3. Navigation bar
      4. Header
      5. Cards (one per README section)
-     6. Lists: prompts, bullets, breakpoints, decisions
+     6. Lists and table: prompts, bullets, breakpoints, decisions, requirements
      7. Footer
      8. Responsive
    ========================================================================== */
@@ -238,6 +238,45 @@ code {
   font-weight: 600;
 }
 
+/* Requirements table: requirement on the left, how it is met on the right */
+.requirements {
+  width: 100%;
+  border-collapse: collapse;
+}
+.requirements th,
+.requirements td {
+  padding: 16px;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--paper-border);
+}
+.requirements thead th {
+  border-top: 0;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.requirements tbody th {
+  width: 32%;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.requirements tbody tr:nth-child(odd) {
+  background: var(--parchment);
+}
+.requirements ol,
+.requirements ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.requirements li + li {
+  margin-top: 4px;
+}
+.requirements td p {
+  margin: 8px 0 0;
+  color: var(--ink-muted);
+}
+
 /* 7. Footer --------------------------------------------------------------- */
 .readme-footer {
   padding: 24px 0 40px;
@@ -271,6 +310,28 @@ code {
   .breakpoints li {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+  /* Table rows stack: the requirement sits above its list */
+  .requirements thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .requirements tr,
+  .requirements th,
+  .requirements td {
+    display: block;
+    width: auto;
+  }
+  .requirements tbody th {
+    width: auto;
+    padding-bottom: 4px;
+  }
+  .requirements tbody td {
+    border-top: 0;
+    padding-top: 0;
   }
 }
 
