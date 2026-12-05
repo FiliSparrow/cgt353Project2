@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orion, The Hunter · Star Lines</title>
+  <meta name="description" content="Connect the stars of Orion, The Hunter, and read how to find it and the myth behind it.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Fonts load from /fonts through css/style.css -->
+  <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sky.css">
+</head>
+<!-- data-constellation tells js/sky.js which stars to draw -->
+<body data-constellation="orion">
+  <!-- Skip link: lets keyboard users jump past the navigation -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Site header: navigation only, aligned right. On phones it collapses
+       into a menu button. "How to play" opens the instructions pop-up. -->
+  <header class="site-header">
+    <nav aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" title="Menu">
+        <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <ul class="nav-list" id="site-menu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><button class="nav-link" type="button" data-open-help>How to play</button></li>
+        <li><a class="nav-link" href="readme.html">Readme</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <div class="game">
+      <!-- The game: sky, toolbar and progress -->
+      <div class="game-play">
+        <div class="game-title">
+          <h1>Orion</h1>
+          <p>The Hunter</p>
+        </div>
+
+        <div class="sky-frame">
+          <div class="sky-scroll">
+            <!-- js/sky.js draws the stars and lines into this SVG -->
+            <div class="sky" id="sky">
+              <svg id="sky-svg" aria-label="Sky with the stars of Orion"></svg>
+              <!-- Shown when every line is drawn (completion animation) -->
+              <div class="sky-title" aria-hidden="true"><strong>Orion</strong><span>The Hunter</span></div>
+              <div class="star-tip" id="star-tip" aria-hidden="true"></div>
+            </div>
+          </div>
+          <!-- Short messages (wrong pair, hints, success) slide up here -->
+          <div class="sky-message" id="sky-message" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span id="sky-message-text"></span>
+          </div>
+          <noscript><p class="noscript">This game needs JavaScript to draw the sky. You can still read about Orion in the panel.</p></noscript>
+        </div>
+
+        <!-- Toolbar. On phones the buttons show icons only; labels stay for screen readers. -->
+        <div class="toolbar">
+          <button class="btn btn-ghost" id="hint-button" type="button" aria-pressed="false" title="Hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span class="btn-label">Hint</span></button>
+          <button class="btn btn-ghost" id="undo-button" type="button" title="Undo the last line"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg><span class="btn-label">Undo</span></button>
+          <button class="btn btn-ghost" id="restart-button" type="button" title="Start over"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="btn-label">Start over</span></button>
+          <button class="btn btn-ghost" id="sound-button" type="button" aria-pressed="true" title="Sound">
+            <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+            <svg class="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+            <span class="btn-label">Sound on</span>
+          </button>
+          <button class="btn btn-ghost" type="button" data-open-help title="How to play"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="btn-label">How to play</span></button>
+          <span class="count" id="line-count">0 of 8 lines</span>
+        </div>
+        <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+        <!-- Screen readers hear each move through this live region -->
+        <p class="visually-hidden" id="sky-status" aria-live="polite"></p>
+      </div>
+
+      <!-- Information panel: facts, how to find it, and the myth -->
+      <aside class="info on-paper" aria-label="About Orion">
+        <section>
+          <h2>Quick facts</h2>
+          <dl class="facts">
+          <dt>Brightest star</dt>
+          <dd>Rigel, a blue supergiant about 860 light-years away</dd>
+          <dt>Best seen</dt>
+          <dd>December to March, in the evening</dd>
+          <dt>Where</dt>
+          <dd>On the celestial equator, so it can be seen from almost everywhere on Earth</dd>
+          <dt>Stars to connect</dt>
+          <dd>8</dd>
+          </dl>
+          <p class="colour-key">A star's colour shows its temperature: blue stars are the hottest, then white, yellow and orange.</p>
+        </section>
+        <section>
+          <h2>How to find it</h2>
+        <p>Look for three bright stars in a short, straight row. That&#x27;s Orion&#x27;s Belt. Above the belt, orange Betelgeuse marks one of Orion&#x27;s shoulders; below it, blue-white Rigel marks a knee.</p>
+        <p>From the Southern Hemisphere, Orion appears upside down.</p>
+        </section>
+        <section>
+          <h2>The myth</h2>
+          <p>In Greek myth, Orion was a giant hunter, a son of the sea god Poseidon, who boasted that he could hunt down every creature on Earth.</p>
+          <!-- Expand / collapse: js/sky.js reveals the rest of the story -->
+          <div class="myth-more" id="myth-more" hidden>
+          <p>Gaia, the goddess of the Earth, heard the boast and sent a giant scorpion to stop him. Its sting killed the hunter, and both were placed among the stars. They were set on opposite sides of the sky, so Orion sinks in the west just as Scorpius rises in the east. The scorpion is still chasing him.</p>
+          <p>Other cultures saw different pictures in the same stars. For the Yolŋu people of northern Australia, they form Djulpan, a canoe carrying three brothers; the belt stars are the brothers sitting in a row. In ancient Egypt, the stars were linked with Osiris, god of the afterlife.</p>
+          </div>
+          <button class="link-button" id="myth-toggle" type="button" aria-expanded="false" aria-controls="myth-more">
+            <span class="label">Read the full myth</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </section>
+        <section class="info-footer">
+          <span>Card I of VI</span>
+          <a href="ursa-major.html">Next: Ursa Major &rarr;</a>
+        </section>
+      </aside>
+    </div>
+
+    <!-- The other five cards, so you can jump straight to another constellation -->
+    <section class="more-cards" aria-labelledby="more-title">
+      <h2 id="more-title">Choose another card</h2>
+      <p class="progress-line" data-progress-line></p>
+      <ul class="card-grid card-grid--five">
+        <li class="card-slot">
+          <a class="card" href="ursa-major.html" data-key="ursa-major">
+            <span class="card-front">
+              <span class="card-face">
+                <span class="card-number" aria-hidden="true">II</span>
+                <span class="card-art">
+                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="89.1" y1="28.7" x2="90.0" y2="47.1"/><line x1="90.0" y1="47.1" x2="64.9" y2="56.3"/><line x1="64.9" y1="56.3" x2="54.5" y2="44.9"/><line x1="54.5" y1="44.9" x2="89.1" y2="28.7"/><line x1="54.5" y1="44.9" x2="35.8" y2="48.5"/><line x1="35.8" y1="48.5" x2="21.4" y2="52.1"/><line x1="21.4" y1="52.1" x2="10.0" y2="71.3"/></g><g fill="#F2C46D"><circle cx="89.1" cy="28.7" r="2.5"/><circle cx="90.0" cy="47.1" r="2.2"/><circle cx="64.9" cy="56.3" r="2.2"/><circle cx="54.5" cy="44.9" r="1.75"/><circle cx="35.8" cy="48.5" r="2.5"/><circle cx="21.4" cy="52.1" r="2.3"/><circle cx="10.0" cy="71.3" r="2.45"/></g></svg>
+                </span>
+                <span class="card-name">Ursa Major</span>
+                <span class="card-title">The Great Bear</span>
+              </span>
+              <span class="card-frame" aria-hidden="true"></span>
+              <span class="card-corner card-corner--tl" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--tr" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--bl" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--br" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-seal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span class="visually-hidden card-status"></span>
+            </span>
+            <span class="card-back" aria-hidden="true">
+              <span class="card-back-face"><svg width="64" height="64" viewBox="0 0 10 10"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="card-slot">
+          <a class="card" href="canis-major.html" data-key="canis-major">
+            <span class="card-front">
+              <span class="card-face">
+                <span class="card-number" aria-hidden="true">III</span>
+                <span class="card-art">
+                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="87.0" y1="23.3" x2="58.9" y2="16.5"/><line x1="58.9" y1="16.5" x2="35.6" y2="10.5"/><line x1="58.9" y1="16.5" x2="29.7" y2="69.4"/><line x1="29.7" y1="69.4" x2="42.0" y2="83.5"/><line x1="42.0" y1="83.5" x2="90.0" y2="89.5"/><line x1="29.7" y1="69.4" x2="10.0" y2="85.3"/></g><g fill="#F2C46D"><circle cx="58.9" cy="16.5" r="4.13"/><circle cx="87.0" cy="23.3" r="2.4"/><circle cx="35.6" cy="10.5" r="1.4"/><circle cx="29.7" cy="69.4" r="2.5"/><circle cx="42.0" cy="83.5" r="2.65"/><circle cx="10.0" cy="85.3" r="2.15"/><circle cx="90.0" cy="89.5" r="1.9"/></g></svg>
+                </span>
+                <span class="card-name">Canis Major</span>
+                <span class="card-title">The Great Dog</span>
+              </span>
+              <span class="card-frame" aria-hidden="true"></span>
+              <span class="card-corner card-corner--tl" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--tr" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--bl" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--br" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-seal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span class="visually-hidden card-status"></span>
+            </span>
+            <span class="card-back" aria-hidden="true">
+              <span class="card-back-face"><svg width="64" height="64" viewBox="0 0 10 10"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="card-slot">
+          <a class="card" href="capricornus.html" data-key="capricornus">
+            <span class="card-front">
+              <span class="card-face">
+                <span class="card-number" aria-hidden="true">IV</span>
+                <span class="card-art">
+                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="90.0" y1="22.7" x2="87.3" y2="31.2"/><line x1="87.3" y1="31.2" x2="64.8" y2="71.0"/><line x1="64.8" y1="71.0" x2="59.6" y2="77.3"/><line x1="59.6" y1="77.3" x2="28.3" y2="60.2"/><line x1="28.3" y1="60.2" x2="10.0" y2="36.3"/><line x1="10.0" y1="36.3" x2="16.3" y2="38.3"/><line x1="16.3" y1="38.3" x2="32.3" y2="39.0"/><line x1="32.3" y1="39.0" x2="46.9" y2="40.5"/><line x1="46.9" y1="40.5" x2="90.0" y2="22.7"/></g><g fill="#F2C46D"><circle cx="90.0" cy="22.7" r="1.6"/><circle cx="87.3" cy="31.2" r="1.85"/><circle cx="64.8" cy="71.0" r="1.4"/><circle cx="59.6" cy="77.3" r="1.4"/><circle cx="28.3" cy="60.2" r="1.55"/><circle cx="10.0" cy="36.3" r="2.0"/><circle cx="16.3" cy="38.3" r="1.55"/><circle cx="32.3" cy="39.0" r="1.4"/><circle cx="46.9" cy="40.5" r="1.4"/></g></svg>
+                </span>
+                <span class="card-name">Capricornus</span>
+                <span class="card-title">The Sea-Goat</span>
+              </span>
+              <span class="card-frame" aria-hidden="true"></span>
+              <span class="card-corner card-corner--tl" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--tr" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--bl" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--br" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-seal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span class="visually-hidden card-status"></span>
+            </span>
+            <span class="card-back" aria-hidden="true">
+              <span class="card-back-face"><svg width="64" height="64" viewBox="0 0 10 10"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="card-slot">
+          <a class="card" href="ophiuchus.html" data-key="ophiuchus">
+            <span class="card-front">
+              <span class="card-face">
+                <span class="card-number" aria-hidden="true">V</span>
+                <span class="card-art">
+                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="24.5" y1="10.0" x2="18.5" y2="32.6"/><line x1="18.5" y1="32.6" x2="41.9" y2="90.0"/><line x1="41.9" y1="90.0" x2="65.4" y2="75.4"/><line x1="65.4" y1="75.4" x2="78.7" y2="58.8"/><line x1="78.7" y1="58.8" x2="81.5" y2="56.0"/><line x1="81.5" y1="56.0" x2="69.8" y2="39.9"/><line x1="69.8" y1="39.9" x2="50.9" y2="19.0"/><line x1="50.9" y1="19.0" x2="24.5" y2="10.0"/></g><g fill="#F2C46D"><circle cx="24.5" cy="10.0" r="2.35"/><circle cx="18.5" cy="32.6" r="2.0"/><circle cx="41.9" cy="90.0" r="2.2"/><circle cx="65.4" cy="75.4" r="2.1"/><circle cx="78.7" cy="58.8" r="1.8"/><circle cx="81.5" cy="56.0" r="2.05"/><circle cx="69.8" cy="39.9" r="1.5"/><circle cx="50.9" cy="19.0" r="1.8"/></g></svg>
+                </span>
+                <span class="card-name">Ophiuchus</span>
+                <span class="card-title">The Serpent Bearer</span>
+              </span>
+              <span class="card-frame" aria-hidden="true"></span>
+              <span class="card-corner card-corner--tl" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--tr" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--bl" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--br" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-seal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span class="visually-hidden card-status"></span>
+            </span>
+            <span class="card-back" aria-hidden="true">
+              <span class="card-back-face"><svg width="64" height="64" viewBox="0 0 10 10"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="card-slot">
+          <a class="card" href="hydra.html" data-key="hydra">
+            <span class="card-front">
+              <span class="card-face">
+                <span class="card-number" aria-hidden="true">VI</span>
+                <span class="card-art">
+                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="90.0" y1="30.7" x2="87.8" y2="30.0"/><line x1="87.8" y1="30.0" x2="85.7" y2="30.5"/><line x1="85.7" y1="30.5" x2="88.7" y2="33.0"/><line x1="88.7" y1="33.0" x2="90.0" y2="30.7"/><line x1="85.7" y1="30.5" x2="81.1" y2="34.1"/><line x1="81.1" y1="34.1" x2="74.9" y2="37.5"/><line x1="74.9" y1="37.5" x2="77.8" y2="45.0"/><line x1="77.8" y1="45.0" x2="72.0" y2="51.1"/><line x1="72.0" y1="51.1" x2="67.4" y2="48.6"/><line x1="67.4" y1="48.6" x2="63.6" y2="53.1"/><line x1="63.6" y1="53.1" x2="57.9" y2="52.4"/><line x1="57.9" y1="52.4" x2="47.3" y2="68.0"/><line x1="47.3" y1="68.0" x2="42.5" y2="70.0"/><line x1="42.5" y1="70.0" x2="21.6" y2="59.3"/><line x1="21.6" y1="59.3" x2="10.0" y2="62.8"/></g><g fill="#F2C46D"><circle cx="90.0" cy="30.7" r="1.4"/><circle cx="87.8" cy="30.0" r="1.7"/><circle cx="85.7" cy="30.5" r="1.85"/><circle cx="88.7" cy="33.0" r="1.4"/><circle cx="81.1" cy="34.1" r="1.45"/><circle cx="74.9" cy="37.5" r="1.45"/><circle cx="77.8" cy="45.0" r="2.4"/><circle cx="72.0" cy="51.1" r="1.4"/><circle cx="67.4" cy="48.6" r="1.6"/><circle cx="63.6" cy="53.1" r="1.5"/><circle cx="57.9" cy="52.4" r="1.85"/><circle cx="47.3" cy="68.0" r="1.65"/><circle cx="42.5" cy="70.0" r="1.4"/><circle cx="21.6" cy="59.3" r="1.9"/><circle cx="10.0" cy="62.8" r="1.75"/></g></svg>
+                </span>
+                <span class="card-name">Hydra</span>
+                <span class="card-title">The Water Snake</span>
+              </span>
+              <span class="card-frame" aria-hidden="true"></span>
+              <span class="card-corner card-corner--tl" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--tr" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--bl" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-corner card-corner--br" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+              <span class="card-seal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span class="visually-hidden card-status"></span>
+            </span>
+            <span class="card-back" aria-hidden="true">
+              <span class="card-back-face"><svg width="64" height="64" viewBox="0 0 10 10"><path d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg></span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer: credits for the photo, fonts and sound -->
+  <footer class="site-footer">
+    <p>Background photo by <a href="https://unsplash.com/photos/a-night-sky-filled-with-lots-of-stars-fxrwJGMCz_g">Alex Lanting on Unsplash</a>, used under the Unsplash License.</p>
+    <p>Fonts: Fraunces and Source Sans 3, SIL Open Font License. Chime sound created for this project. Star positions from public astronomical catalogues.</p>
+  </footer>
+
+  <!-- How to play pop-up (opened from the nav, the toolbar, or on a first visit) -->
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <button class="dialog-close" type="button" data-close aria-label="Close instructions" title="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h2 id="help-title">How to play</h2>
+    <ol>
+      <li>Choose a card to open its constellation.</li>
+      <li>Select a star, then a second star that belongs with it. If they're joined in the real constellation, a line appears between them.</li>
+      <li>The first time you select a star, it changes from gold to its real colour: blue, white, yellow or orange.</li>
+      <li>Draw every line to reveal the constellation's name, then read its story.</li>
+    </ol>
+    <p class="dialog-note">Stuck? Turn on <strong>Hint</strong> and the next star to try will glow.</p>
+    <p class="dialog-note" style="margin-top:8px">Keyboard: <kbd>Tab</kbd> moves between stars, <kbd>Enter</kbd> or <kbd>Space</kbd> selects one, <kbd>Esc</kbd> lets go of a selected star.</p>
+    <div class="dialog-actions">
+      <button class="btn btn-primary" type="button" data-close data-autofocus>Start tracing</button>
+    </div>
+  </dialog>
+
+  <!-- Start over confirmation: names the constellation; "Keep tracing" has focus -->
+  <dialog id="restart-dialog" aria-labelledby="restart-title" aria-describedby="restart-detail">
+    <h2 id="restart-title">Start Orion over?</h2>
+    <p id="restart-detail"></p>
+    <div class="dialog-actions">
+      <button class="btn btn-quiet" type="button" data-close value="cancel" data-autofocus>Keep tracing</button>
+      <button class="btn btn-danger" type="button" data-close value="restart">Start over</button>
+    </div>
+  </dialog>
+
+  <script src="js/constellations.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/sky.js"></script>
+</body>
+</html>
