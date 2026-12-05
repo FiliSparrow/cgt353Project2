@@ -68,6 +68,8 @@
             <tr><td>13</td><td>Layout</td><td>“get rid of the back to home button. have the grid of cards on every page at the bottom. have the how to play as a pop-up not on the info side bar… sound on by default.”</td></tr>
             <tr><td>14</td><td>Content</td><td>“don&#x27;t include the current card. cards not on the readme page. will the color of the stars reflect the actual color of the stars, like rigel is blue?”</td></tr>
             <tr><td>15</td><td>Content</td><td>“keep gold on the cards and to start with, once star is clicked change the color to either blue, orange, yellow, or white.” and confirmed that the nav&#x27;s How to play link should open the pop-up.</td></tr>
+            <tr><td>16</td><td>Data</td><td>“use a different database for the constellations”, then: “I will give you pictures of the constellation and you base the positions off of that, and when the constellation is complete you show the artwork pictures overlaid that I give you.” (shared six pictures)</td></tr>
+            <tr><td>17</td><td>Content</td><td>“all picture are from pinterest or google gemini, cygnus is replacing ophiuchus, all picture are free to use don&#x27;t worry about it.”</td></tr>
               </tbody>
             </table>
           </div>
@@ -84,13 +86,14 @@
             <tr><td>A fanned spread of cards on desktop with an arched sky window on each card.</td><td><span class="decision">Rejected</span></td><td>I preferred a straight row (desktop), 3 × 2 grid (tablet) and single column (phone), and a full sky face with the gold edges kept.</td></tr>
             <tr><td>Small uppercase “eyebrow” labels above headings, and a logo in the top-left corner.</td><td><span class="decision">Rejected</span></td><td>They added clutter; I removed them from every page.</td></tr>
             <tr><td>A game page per constellation (orion.html and so on) with a Back to home button.</td><td><span class="decision">Modified</span></td><td>I kept one page per constellation but replaced the back button with the other five cards at the bottom of each page.</td></tr>
-            <tr><td>Six constellations: Orion, Ursa Major, Cassiopeia, Cygnus, Lyra, Scorpius.</td><td><span class="decision">Modified</span></td><td>I chose Orion, Ursa Major, Canis Major, Capricornus, Ophiuchus and Hydra.</td></tr>
+            <tr><td>Six constellations: Orion, Ursa Major, Cassiopeia, Cygnus, Lyra, Scorpius.</td><td><span class="decision">Modified</span></td><td>I chose Orion, Ursa Major, Canis Major, Capricornus, Ophiuchus and Hydra, and later swapped Ophiuchus for Cygnus to match my artwork.</td></tr>
             <tr><td>Instructions inside the information panel, plus a separate help page.</td><td><span class="decision">Modified</span></td><td>Instructions became a How to play pop-up, opened from the nav, the toolbar, and automatically on the first visit.</td></tr>
             <tr><td>On phones, an information sheet sliding up over the game.</td><td><span class="decision">Rejected</span></td><td>The AI itself recommended stacking the panel under the sky instead, because long myths are easier to read in a normal scrolling page. I agreed.</td></tr>
             <tr><td>Show each star&#x27;s real colour, measured from its temperature.</td><td><span class="decision">Modified</span></td><td>Stars start gold and change to blue, white, yellow or orange the first time they are selected. The cards stay gold so the deck matches.</td></tr>
             <tr><td>A completion chime, muted by default.</td><td><span class="decision">Modified</span></td><td>The AI generated an original chime so there is nothing to license; I turned sound on by default.</td></tr>
             <tr><td>Darken the night-sky photo behind text and add a credit for the photographer.</td><td><span class="decision">Accepted</span></td><td>It keeps the headings readable and credits Alex Lanting on Unsplash.</td></tr>
-            <tr><td>Accessibility: every star is a keyboard button, a polite live region announces each move, taps reach the nearest star, close stars are nudged apart, Hydra scrolls sideways on phones, Start over asks for confirmation, and all motion respects reduced-motion settings.</td><td><span class="decision">Accepted</span></td><td>These make the game playable without a mouse and on small screens.</td></tr>
+            <tr><td>Star positions measured from catalogue coordinates.</td><td><span class="decision">Modified</span></td><td>I gave the AI my own constellation pictures instead. It found the stars in each picture, cut out the figure, and fades the artwork in when the constellation is complete.</td></tr>
+            <tr><td>Accessibility: every star is a keyboard button, a polite live region announces each move, taps reach the nearest star, Hydra scrolls sideways on phones, Start over asks for confirmation, and all motion respects reduced-motion settings.</td><td><span class="decision">Accepted</span></td><td>These make the game playable without a mouse and on small screens.</td></tr>
               </tbody>
             </table>
           </div>
@@ -119,7 +122,7 @@
             <li><strong>Colour reveal:</strong> a selected star fades from gold to its real colour.</li>
             <li><strong>Line drawing:</strong> each correct pair draws a line from the first star to the second.</li>
             <li><strong>Wrong pair:</strong> the star shakes and a message slides up, then slides away on its own.</li>
-            <li><strong>Completion:</strong> the lines brighten and the constellation's name fades in.</li>
+            <li><strong>Completion:</strong> the lines brighten, and the constellation's artwork and name fade in.</li>
             <li><strong>Read the full myth:</strong> the rest of the story expands and collapses.</li>
             <li><strong>Pop-ups and phone menu:</strong> How to play and Start over fade and rise in; the phone menu drops down.</li>
           </ol>
@@ -136,7 +139,7 @@
           <ul>
             <li><strong>Desktop (1280px and wider):</strong> cards in one row; the sky and the information panel side by side.</li>
             <li><strong>Tablet (768&ndash;1279px):</strong> cards in a 3 &times; 2 grid; the information panel moves under the sky.</li>
-            <li><strong>Phone (under 768px):</strong> the nav becomes a menu button, cards stack in one column, toolbar buttons show icons only, the sky becomes square, and Hydra's sky scrolls sideways.</li>
+            <li><strong>Phone (under 768px):</strong> the nav becomes a menu button, cards stack in one column, toolbar buttons show icons only, the sky becomes square (taller for Orion), and Hydra's sky scrolls sideways.</li>
           </ul>
 
           <h2>Media and credits</h2>
@@ -144,7 +147,8 @@
             <li>Background photo by <a href="https://unsplash.com/photos/a-night-sky-filled-with-lots-of-stars-fxrwJGMCz_g">Alex Lanting (@alexlanting) on Unsplash</a>, free to use under the Unsplash License.</li>
             <li>Fonts: Fraunces and Source Sans 3, both under the SIL Open Font License (licence files are in the fonts folder).</li>
             <li>Chime: an original sound generated for this project.</li>
-            <li>Star positions, brightness and colours: approximate values from public astronomical catalogues. Very close stars are spread slightly apart in the game so they can be tapped.</li>
+            <li>Constellation artwork: six pictures I collected from Pinterest and made with Google Gemini. The AI removed each picture's label and background, and the stars in the game are placed on the stars in each picture.</li>
+            <li>Star names, brightness and colours: approximate values for the real stars, matched by the AI to the dots in each picture. Fainter stars are best guesses.</li>
             <li>Icons: simple line icons drawn as inline SVG for this project.</li>
           </ul>
 
@@ -155,10 +159,10 @@
     </div>
   </main>
 
-  <!-- Footer: credits for the photo, fonts and sound -->
+  <!-- Footer: credits for the photo, artwork, fonts and sound -->
   <footer class="site-footer">
     <p>Background photo by <a href="https://unsplash.com/photos/a-night-sky-filled-with-lots-of-stars-fxrwJGMCz_g">Alex Lanting on Unsplash</a>, used under the Unsplash License.</p>
-    <p>Fonts: Fraunces and Source Sans 3, SIL Open Font License. Chime sound created for this project. Star positions from public astronomical catalogues.</p>
+    <p>Fonts: Fraunces and Source Sans 3, SIL Open Font License. Chime sound created for this project. Constellation artwork from Pinterest and Google Gemini, supplied by the site author.</p>
   </footer>
 
   <!-- How to play pop-up (opened from the nav, the toolbar, or on a first visit) -->

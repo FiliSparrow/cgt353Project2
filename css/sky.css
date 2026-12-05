@@ -511,6 +511,10 @@
   .sky {
     aspect-ratio: 1 / 1;
   }
+  /* Orion is a tall figure with close-together stars: give it more height */
+  .sky--tall {
+    aspect-ratio: 3 / 4;
+  }
   .sky--wide {
     width: 640px;
     aspect-ratio: 16 / 10;

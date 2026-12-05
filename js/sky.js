@@ -7,7 +7,8 @@
      • The first time a star is selected it changes from gold to its real
        colour (blue, white, yellow or orange).
      • A wrong pair shakes the star and shows a short message.
-     • Draw every line and the constellation's name fades in, with a chime.
+     • Draw every line and the constellation's artwork and name fade in,
+       with a chime.
      • Hint, Undo and Start over help along the way. Progress is saved.
 
    Sections

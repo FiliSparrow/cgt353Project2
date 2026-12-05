@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ophiuchus, The Serpent Bearer · Star Lines</title>
-  <meta name="description" content="Connect the stars of Ophiuchus, The Serpent Bearer, and read how to find it and the myth behind it.">
+  <title>Cygnus, The Swan · Star Lines</title>
+  <meta name="description" content="Connect the stars of Cygnus, The Swan, and read how to find it and the myth behind it.">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <!-- Fonts load from /fonts through css/style.css -->
   <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/sky.css">
 </head>
 <!-- data-constellation tells js/sky.js which stars to draw -->
-<body data-constellation="ophiuchus">
+<body data-constellation="cygnus">
   <!-- Skip link: lets keyboard users jump past the navigation -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
@@ -37,17 +37,17 @@
       <!-- The game: sky, toolbar and progress -->
       <div class="game-play">
         <div class="game-title">
-          <h1>Ophiuchus</h1>
-          <p>The Serpent Bearer</p>
+          <h1>Cygnus</h1>
+          <p>The Swan</p>
         </div>
 
         <div class="sky-frame">
           <div class="sky-scroll">
             <!-- js/sky.js draws the stars and lines into this SVG -->
             <div class="sky" id="sky">
-              <svg id="sky-svg" aria-label="Sky with the stars of Ophiuchus"></svg>
+              <svg id="sky-svg" aria-label="Sky with the stars of Cygnus"></svg>
               <!-- Shown when every line is drawn (completion animation) -->
-              <div class="sky-title" aria-hidden="true"><strong>Ophiuchus</strong><span>The Serpent Bearer</span></div>
+              <div class="sky-title" aria-hidden="true"><strong>Cygnus</strong><span>The Swan</span></div>
               <div class="star-tip" id="star-tip" aria-hidden="true"></div>
             </div>
           </div>
@@ -56,7 +56,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
             <span id="sky-message-text"></span>
           </div>
-          <noscript><p class="noscript">This game needs JavaScript to draw the sky. You can still read about Ophiuchus in the panel.</p></noscript>
+          <noscript><p class="noscript">This game needs JavaScript to draw the sky. You can still read about Cygnus in the panel.</p></noscript>
         </div>
 
         <!-- Toolbar. On phones the buttons show icons only; labels stay for screen readers. -->
@@ -70,7 +70,7 @@
             <span class="btn-label">Sound on</span>
           </button>
           <button class="btn btn-ghost" type="button" data-open-help title="How to play"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="btn-label">How to play</span></button>
-          <span class="count" id="line-count">0 of 8 lines</span>
+          <span class="count" id="line-count">0 of 9 lines</span>
         </div>
         <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
         <!-- Screen readers hear each move through this live region -->
@@ -78,35 +78,35 @@
       </div>
 
       <!-- Information panel: facts, how to find it, and the myth -->
-      <aside class="info on-paper" aria-label="About Ophiuchus">
+      <aside class="info on-paper" aria-label="About Cygnus">
         <section>
           <h2>Quick facts</h2>
           <dl class="facts">
           <dt>Brightest star</dt>
-          <dd>Rasalhague, “the head of the serpent collector”</dd>
+          <dd>Deneb, a white supergiant, one of the most powerful stars you can see without a telescope</dd>
           <dt>Best seen</dt>
-          <dd>June to August, in the evening</dd>
+          <dd>July to October, in the evening</dd>
           <dt>Where</dt>
-          <dd>On the celestial equator, above Scorpius</dd>
-          <dt>Did you know?</dt>
-          <dd>The Sun passes through Ophiuchus from late November to mid-December, but it isn&#x27;t one of the twelve zodiac signs</dd>
+          <dd>High overhead on summer evenings in the Northern Hemisphere, along the Milky Way</dd>
+          <dt>Also called</dt>
+          <dd>The Northern Cross</dd>
           <dt>Stars to connect</dt>
-          <dd>8</dd>
+          <dd>10</dd>
           </dl>
           <p class="colour-key">A star's colour shows its temperature: blue stars are the hottest, then white, yellow and orange.</p>
         </section>
         <section>
           <h2>How to find it</h2>
-        <p>Ophiuchus is large but made of fairly faint stars. On a summer evening, find red Antares in Scorpius, low in the south. Then look above it for a big, lopsided shape of stars, like a tall house.</p>
-        <p>Rasalhague, at the top of the house, sits close to the head of the neighbouring constellation Hercules.</p>
+        <p>On a summer evening, look straight up for three bright stars making a big triangle: Vega, Altair and Deneb. This is the Summer Triangle. Deneb, at one corner, marks the swan&#x27;s tail.</p>
+        <p>From Deneb, the swan&#x27;s long neck stretches down the Milky Way to Albireo, its head. Its wings cross the neck at Sadr, making the shape of a large cross. Through a small telescope Albireo splits into two stars, one gold and one blue.</p>
         </section>
         <section>
           <h2>The myth</h2>
-          <p>Ophiuchus is Asclepius, the great healer of Greek myth, shown holding a long serpent.</p>
+          <p>In Greek myth, the swan is often said to be Zeus in disguise, flying across the Milky Way.</p>
           <!-- Expand / collapse: js/sky.js reveals the rest of the story -->
           <div class="myth-more" id="myth-more" hidden>
-          <p>Asclepius learned medicine from the wise centaur Chiron and became so skilled that he could bring the dead back to life. Hades, ruler of the underworld, complained that he was losing souls, so Zeus struck Asclepius down with a thunderbolt. Afterward Zeus honoured him with a place among the stars, still holding his serpent (the neighbouring constellation Serpens). A staff with one snake wrapped around it, the rod of Asclepius, is still a symbol of medicine today.</p>
-          <p>In 1604, a “new star” blazed in Ophiuchus, brighter than any other star in the sky for weeks. The astronomer Johannes Kepler studied it closely. Today we know it was a supernova: an exploding star.</p>
+          <p>Another story tells of Cycnus, a loyal friend of Phaethon. When Phaethon crashed the Sun&#x27;s chariot and fell into the river Eridanus, Cycnus dived again and again to gather his friend&#x27;s remains. Moved by his grief, the gods turned him into a swan and placed him among the stars.</p>
+          <p>In China and Japan, the Milky Way is a river in the sky. A magpie bridge is said to form across it once a year, so two separated lovers, the stars Vega and Altair, can meet. Deneb is sometimes said to mark that bridge.</p>
           </div>
           <button class="link-button" id="myth-toggle" type="button" aria-expanded="false" aria-controls="myth-more">
             <span class="label">Read the full myth</span>
@@ -131,7 +131,7 @@
               <span class="card-face">
                 <span class="card-number" aria-hidden="true">I</span>
                 <span class="card-art">
-                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="49.7" y1="10.0" x2="29.3" y2="20.3"/><line x1="49.7" y1="10.0" x2="59.9" y2="24.6"/><line x1="29.3" y1="20.3" x2="44.0" y2="58.4"/><line x1="59.9" y1="24.6" x2="52.9" y2="51.8"/><line x1="44.0" y1="58.4" x2="48.6" y2="55.4"/><line x1="48.6" y1="55.4" x2="52.9" y2="51.8"/><line x1="44.0" y1="58.4" x2="36.8" y2="90.0"/><line x1="52.9" y1="51.8" x2="70.7" y2="84.0"/></g><g fill="#F2C46D"><circle cx="29.3" cy="20.3" r="3.15"/><circle cx="59.9" cy="24.6" r="2.6"/><circle cx="49.7" cy="10.0" r="1.7"/><circle cx="44.0" cy="58.4" r="2.5"/><circle cx="48.6" cy="55.4" r="2.55"/><circle cx="52.9" cy="51.8" r="2.3"/><circle cx="36.8" cy="90.0" r="2.35"/><circle cx="70.7" cy="84.0" r="3.35"/></g></svg>
+                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="21.9" y1="10.0" x2="17.2" y2="29.2"/><line x1="27.7" y1="11.5" x2="21.4" y2="28.5"/><line x1="17.2" y1="29.2" x2="27.7" y2="39.4"/><line x1="21.4" y1="28.5" x2="27.7" y2="39.4"/><line x1="27.7" y1="39.4" x2="37.4" y2="49.4"/><line x1="37.4" y1="49.4" x2="49.8" y2="41.1"/><line x1="49.8" y1="41.1" x2="60.5" y2="51.8"/><line x1="60.5" y1="51.8" x2="82.8" y2="44.8"/><line x1="76.9" y1="31.5" x2="80.4" y2="39.9"/><line x1="80.4" y1="39.9" x2="82.8" y2="44.8"/><line x1="82.8" y1="44.8" x2="82.2" y2="48.4"/><line x1="82.2" y1="48.4" x2="81.9" y2="56.3"/><line x1="37.4" y1="49.4" x2="46.4" y2="69.8"/><line x1="60.5" y1="51.8" x2="56.5" y2="68.1"/><line x1="46.4" y1="69.8" x2="52.1" y2="69.9"/><line x1="52.1" y1="69.9" x2="56.5" y2="68.1"/><line x1="52.1" y1="69.9" x2="52.5" y2="76.3"/><line x1="52.5" y1="76.3" x2="52.5" y2="81.4"/><line x1="52.5" y1="81.4" x2="52.4" y2="86.6"/><line x1="46.4" y1="69.8" x2="45.0" y2="90.0"/><line x1="45.0" y1="90.0" x2="69.1" y2="86.6"/><line x1="69.1" y1="86.6" x2="56.5" y2="68.1"/></g><g fill="#F2C46D"><circle cx="21.9" cy="10.0" r="1.4"/><circle cx="27.7" cy="11.5" r="1.4"/><circle cx="17.2" cy="29.2" r="1.4"/><circle cx="21.4" cy="28.5" r="1.4"/><circle cx="27.7" cy="39.4" r="1.4"/><circle cx="37.4" cy="49.4" r="3.15"/><circle cx="49.8" cy="41.1" r="1.7"/><circle cx="60.5" cy="51.8" r="2.6"/><circle cx="76.9" cy="31.5" r="1.4"/><circle cx="80.4" cy="39.9" r="1.4"/><circle cx="82.8" cy="44.8" r="1.8"/><circle cx="82.2" cy="48.4" r="1.55"/><circle cx="81.9" cy="56.3" r="1.55"/><circle cx="46.4" cy="69.8" r="2.5"/><circle cx="52.1" cy="69.9" r="2.55"/><circle cx="56.5" cy="68.1" r="2.3"/><circle cx="52.5" cy="76.3" r="1.4"/><circle cx="52.5" cy="81.4" r="1.4"/><circle cx="52.4" cy="86.6" r="2.0"/><circle cx="45.0" cy="90.0" r="2.35"/><circle cx="69.1" cy="86.6" r="3.35"/></g></svg>
                 </span>
                 <span class="card-name">Orion</span>
                 <span class="card-title">The Hunter</span>
@@ -155,7 +155,7 @@
               <span class="card-face">
                 <span class="card-number" aria-hidden="true">II</span>
                 <span class="card-art">
-                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="89.1" y1="28.7" x2="90.0" y2="47.1"/><line x1="90.0" y1="47.1" x2="64.9" y2="56.3"/><line x1="64.9" y1="56.3" x2="54.5" y2="44.9"/><line x1="54.5" y1="44.9" x2="89.1" y2="28.7"/><line x1="54.5" y1="44.9" x2="35.8" y2="48.5"/><line x1="35.8" y1="48.5" x2="21.4" y2="52.1"/><line x1="21.4" y1="52.1" x2="10.0" y2="71.3"/></g><g fill="#F2C46D"><circle cx="89.1" cy="28.7" r="2.5"/><circle cx="90.0" cy="47.1" r="2.2"/><circle cx="64.9" cy="56.3" r="2.2"/><circle cx="54.5" cy="44.9" r="1.75"/><circle cx="35.8" cy="48.5" r="2.5"/><circle cx="21.4" cy="52.1" r="2.3"/><circle cx="10.0" cy="71.3" r="2.45"/></g></svg>
+                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="10.0" y1="57.2" x2="23.4" y2="73.9"/><line x1="23.4" y1="73.9" x2="48.8" y2="66.7"/><line x1="48.8" y1="66.7" x2="50.3" y2="47.6"/><line x1="50.3" y1="47.6" x2="10.0" y2="57.2"/><line x1="50.3" y1="47.6" x2="65.5" y2="39.8"/><line x1="65.5" y1="39.8" x2="76.1" y2="29.2"/><line x1="76.1" y1="29.2" x2="90.0" y2="26.1"/></g><g fill="#F2C46D"><circle cx="10.0" cy="57.2" r="2.5"/><circle cx="23.4" cy="73.9" r="2.25"/><circle cx="48.8" cy="66.7" r="2.2"/><circle cx="50.3" cy="47.6" r="1.75"/><circle cx="65.5" cy="39.8" r="2.5"/><circle cx="76.1" cy="29.2" r="2.3"/><circle cx="90.0" cy="26.1" r="2.45"/></g></svg>
                 </span>
                 <span class="card-name">Ursa Major</span>
                 <span class="card-title">The Great Bear</span>
@@ -203,7 +203,7 @@
               <span class="card-face">
                 <span class="card-number" aria-hidden="true">IV</span>
                 <span class="card-art">
-                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="90.0" y1="22.7" x2="87.3" y2="31.2"/><line x1="87.3" y1="31.2" x2="64.8" y2="71.0"/><line x1="64.8" y1="71.0" x2="59.6" y2="77.3"/><line x1="59.6" y1="77.3" x2="28.3" y2="60.2"/><line x1="28.3" y1="60.2" x2="10.0" y2="36.3"/><line x1="10.0" y1="36.3" x2="16.3" y2="38.3"/><line x1="16.3" y1="38.3" x2="32.3" y2="39.0"/><line x1="32.3" y1="39.0" x2="46.9" y2="40.5"/><line x1="46.9" y1="40.5" x2="90.0" y2="22.7"/></g><g fill="#F2C46D"><circle cx="90.0" cy="22.7" r="1.6"/><circle cx="87.3" cy="31.2" r="1.85"/><circle cx="64.8" cy="71.0" r="1.4"/><circle cx="59.6" cy="77.3" r="1.4"/><circle cx="28.3" cy="60.2" r="1.55"/><circle cx="10.0" cy="36.3" r="2.0"/><circle cx="16.3" cy="38.3" r="1.55"/><circle cx="32.3" cy="39.0" r="1.4"/><circle cx="46.9" cy="40.5" r="1.4"/></g></svg>
+                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="10.0" y1="23.9" x2="19.5" y2="45.1"/><line x1="19.5" y1="45.1" x2="35.2" y2="43.8"/><line x1="35.2" y1="43.8" x2="48.9" y2="44.6"/><line x1="48.9" y1="44.6" x2="86.7" y2="30.8"/><line x1="86.7" y1="30.8" x2="90.0" y2="23.5"/><line x1="19.5" y1="45.1" x2="36.4" y2="63.0"/><line x1="36.4" y1="63.0" x2="48.4" y2="70.0"/><line x1="48.4" y1="70.0" x2="59.2" y2="76.5"/><line x1="59.2" y1="76.5" x2="64.5" y2="70.2"/><line x1="64.5" y1="70.2" x2="86.7" y2="30.8"/></g><g fill="#F2C46D"><circle cx="10.0" cy="23.9" r="1.6"/><circle cx="19.5" cy="45.1" r="1.85"/><circle cx="35.2" cy="43.8" r="1.4"/><circle cx="48.9" cy="44.6" r="1.4"/><circle cx="86.7" cy="30.8" r="2.0"/><circle cx="90.0" cy="23.5" r="1.55"/><circle cx="36.4" cy="63.0" r="1.4"/><circle cx="48.4" cy="70.0" r="1.4"/><circle cx="59.2" cy="76.5" r="1.4"/><circle cx="64.5" cy="70.2" r="1.55"/></g></svg>
                 </span>
                 <span class="card-name">Capricornus</span>
                 <span class="card-title">The Sea-Goat</span>
@@ -227,7 +227,7 @@
               <span class="card-face">
                 <span class="card-number" aria-hidden="true">VI</span>
                 <span class="card-art">
-                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="90.0" y1="30.7" x2="87.8" y2="30.0"/><line x1="87.8" y1="30.0" x2="85.7" y2="30.5"/><line x1="85.7" y1="30.5" x2="88.7" y2="33.0"/><line x1="88.7" y1="33.0" x2="90.0" y2="30.7"/><line x1="85.7" y1="30.5" x2="81.1" y2="34.1"/><line x1="81.1" y1="34.1" x2="74.9" y2="37.5"/><line x1="74.9" y1="37.5" x2="77.8" y2="45.0"/><line x1="77.8" y1="45.0" x2="72.0" y2="51.1"/><line x1="72.0" y1="51.1" x2="67.4" y2="48.6"/><line x1="67.4" y1="48.6" x2="63.6" y2="53.1"/><line x1="63.6" y1="53.1" x2="57.9" y2="52.4"/><line x1="57.9" y1="52.4" x2="47.3" y2="68.0"/><line x1="47.3" y1="68.0" x2="42.5" y2="70.0"/><line x1="42.5" y1="70.0" x2="21.6" y2="59.3"/><line x1="21.6" y1="59.3" x2="10.0" y2="62.8"/></g><g fill="#F2C46D"><circle cx="90.0" cy="30.7" r="1.4"/><circle cx="87.8" cy="30.0" r="1.7"/><circle cx="85.7" cy="30.5" r="1.85"/><circle cx="88.7" cy="33.0" r="1.4"/><circle cx="81.1" cy="34.1" r="1.45"/><circle cx="74.9" cy="37.5" r="1.45"/><circle cx="77.8" cy="45.0" r="2.4"/><circle cx="72.0" cy="51.1" r="1.4"/><circle cx="67.4" cy="48.6" r="1.6"/><circle cx="63.6" cy="53.1" r="1.5"/><circle cx="57.9" cy="52.4" r="1.85"/><circle cx="47.3" cy="68.0" r="1.65"/><circle cx="42.5" cy="70.0" r="1.4"/><circle cx="21.6" cy="59.3" r="1.9"/><circle cx="10.0" cy="62.8" r="1.75"/></g></svg>
+                  <svg viewBox="-5 -5 110 110" aria-hidden="true" focusable="false"><g stroke="#CFD6EA" stroke-width=".8" opacity=".8"><line x1="85.7" y1="30.9" x2="89.1" y2="31.2"/><line x1="89.1" y1="31.2" x2="90.0" y2="34.3"/><line x1="90.0" y1="34.3" x2="86.0" y2="36.1"/><line x1="86.0" y1="36.1" x2="80.9" y2="33.7"/><line x1="80.9" y1="33.7" x2="85.7" y2="30.9"/><line x1="80.9" y1="33.7" x2="75.0" y2="37.9"/><line x1="75.0" y1="37.9" x2="71.9" y2="46.3"/><line x1="71.9" y1="46.3" x2="66.6" y2="51.2"/><line x1="66.6" y1="51.2" x2="60.7" y2="48.8"/><line x1="60.7" y1="48.8" x2="56.4" y2="51.2"/><line x1="56.4" y1="51.2" x2="50.2" y2="61.5"/><line x1="50.2" y1="61.5" x2="43.3" y2="69.1"/><line x1="43.3" y1="69.1" x2="39.8" y2="62.8"/><line x1="39.8" y1="62.8" x2="32.2" y2="57.4"/><line x1="32.2" y1="57.4" x2="10.0" y2="64.6"/></g><g fill="#F2C46D"><circle cx="85.7" cy="30.9" r="1.7"/><circle cx="89.1" cy="31.2" r="1.4"/><circle cx="90.0" cy="34.3" r="1.4"/><circle cx="86.0" cy="36.1" r="1.4"/><circle cx="80.9" cy="33.7" r="1.85"/><circle cx="75.0" cy="37.9" r="1.45"/><circle cx="71.9" cy="46.3" r="1.45"/><circle cx="66.6" cy="51.2" r="1.4"/><circle cx="60.7" cy="48.8" r="2.4"/><circle cx="56.4" cy="51.2" r="1.4"/><circle cx="50.2" cy="61.5" r="1.6"/><circle cx="43.3" cy="69.1" r="1.5"/><circle cx="39.8" cy="62.8" r="1.85"/><circle cx="32.2" cy="57.4" r="1.65"/><circle cx="10.0" cy="64.6" r="1.9"/></g></svg>
                 </span>
                 <span class="card-name">Hydra</span>
                 <span class="card-title">The Water Snake</span>
@@ -249,10 +249,10 @@
     </section>
   </main>
 
-  <!-- Footer: credits for the photo, fonts and sound -->
+  <!-- Footer: credits for the photo, artwork, fonts and sound -->
   <footer class="site-footer">
     <p>Background photo by <a href="https://unsplash.com/photos/a-night-sky-filled-with-lots-of-stars-fxrwJGMCz_g">Alex Lanting on Unsplash</a>, used under the Unsplash License.</p>
-    <p>Fonts: Fraunces and Source Sans 3, SIL Open Font License. Chime sound created for this project. Star positions from public astronomical catalogues.</p>
+    <p>Fonts: Fraunces and Source Sans 3, SIL Open Font License. Chime sound created for this project. Constellation artwork from Pinterest and Google Gemini, supplied by the site author.</p>
   </footer>
 
   <!-- How to play pop-up (opened from the nav, the toolbar, or on a first visit) -->
@@ -276,7 +276,7 @@
 
   <!-- Start over confirmation: names the constellation; "Keep tracing" has focus -->
   <dialog id="restart-dialog" aria-labelledby="restart-title" aria-describedby="restart-detail">
-    <h2 id="restart-title">Start Ophiuchus over?</h2>
+    <h2 id="restart-title">Start Cygnus over?</h2>
     <p id="restart-detail"></p>
     <div class="dialog-actions">
       <button class="btn btn-quiet" type="button" data-close value="cancel" data-autofocus>Keep tracing</button>
