@@ -143,6 +143,8 @@ code {
   padding-bottom: 48px;
 }
 .card {
+  min-width: 0;              /* lets long text wrap instead of widening the page */
+  overflow-wrap: anywhere;   /* long links and code lines break onto a new line */
   background: var(--paper);
   border: 1px solid var(--paper-border);
   border-radius: 16px;
