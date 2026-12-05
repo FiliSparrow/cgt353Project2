@@ -1,190 +1,159 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Readme</title>
-  <meta name="description" content="How this site was planned and evaluated with AI support.">
-  <!-- Fonts load from /fonts through css/style.css -->
-  <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README | [Project title]</title>
+	<link href="css/readmeStyles.css" rel="stylesheet">
 </head>
+
 <body>
-  <!-- Skip link: lets keyboard users jump past the navigation -->
-  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Site header: navigation only, aligned right. On phones it collapses
-       into a menu button. "How to play" opens the instructions pop-up. -->
-  <header class="site-header">
-    <nav aria-label="Main">
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" title="Menu">
-        <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-      <ul class="nav-list" id="site-menu">
-        <li><a class="nav-link" href="index.html">Home</a></li>
-        <li><button class="nav-link" type="button" data-open-help>How to play</button></li>
-        <li><a class="nav-link" href="readme.html" aria-current="page">Readme</a></li>
-      </ul>
-    </nav>
-  </header>
+	<!-- Site navigation: the same pages as the rest of the site -->
+	<div class="course-bar">
+	  <nav class="wrap" aria-label="Site pages">
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="index.html#how-title">How to play</a></li>
+				<li><a href="readme.html" aria-current="page">README</a></li>
+			</ul>
+		</nav>
+	</div>
 
-  <main id="main">
-    <!-- Page title on the night sky -->
-    <div class="page page-title">
-      <h1>Readme</h1>
-      <p>How this site was planned, built and evaluated with AI support.</p>
-    </div>
+<header class="readme-header">
+		<div class="wrap">
+			<p class="eyebrow">[Project name and part]</p>
+			<h1>README</h1>
+		</div>
+	</header>
 
-    <!-- The write-up sits on cream paper for comfortable reading -->
-    <div class="paper-band on-paper">
-      <article class="page">
-        <div class="article">
-          <h2>About the project</h2>
-          <p>This site is an educational constellation game. Six tarot-style cards on the home page each open a constellation. You connect its stars, each star changes from gold to its real colour as you select it, and when every line is drawn the constellation's name appears. Each page also explains how to find the constellation in the real sky and tells the myths behind it.</p>
+	<main class="wrap readme-main">
 
-          <h2>AI tool used</h2>
-          <p>Claude, made by Anthropic, used through Claude Code. I used it to brainstorm concepts, plan the interactions, produce mock-ups for approval, review accessibility, write and test the code, and suggest test cases. I approved every step before it moved on.</p>
+		<!-- 1. TOOL -->
+		<section class="card">
+			<h2>AI tool used</h2>
+			<p class="tool-line">[AI tool name]</p>
+		</section>
 
-          <h2>Prompts I used</h2>
-          <p>My prompts are listed in order, quoted where they were short. The AI showed a plan or a mock-up after each one and waited for my approval.</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th scope="col">#</th><th scope="col">Stage</th><th scope="col">Prompt</th></tr></thead>
-              <tbody>
-            <tr><td>1</td><td>Set-up</td><td>Ran the UI/UX setup: chose a Notion-style aesthetic, WCAG 2.1 AA, a warm and human voice, banned visual clichés, and said the project would only use HTML, CSS and JavaScript.</td></tr>
-            <tr><td>2</td><td>Concept</td><td>Pasted the full Project 2 brief and asked: “get approval every step of the way, start with brainstorming ideas for the project.”</td></tr>
-            <tr><td>3</td><td>Concept</td><td>“give me 5 more”</td></tr>
-            <tr><td>4</td><td>Concept</td><td>“7” (chose the Constellation Builder)</td></tr>
-            <tr><td>5</td><td>Plan</td><td>“1-agree, 2-okay, 3-yes chime” (approved the star-atlas colours, the free-form game layout, and a completion chime)</td></tr>
-            <tr><td>6</td><td>Structure</td><td>“have the cards be like actual cards like tarot cards. so you have a home page welcoming you to the education constellation site, there are the constellation tarot cards for you to get started, when you click a card it opens up to the game where you click the dots to make the lines of the constellation, along with the constellation information and myths”</td></tr>
-            <tr><td>7</td><td>Animation</td><td>“no shooting star, just the figure and its name fade in”</td></tr>
-            <tr><td>8</td><td>Structure</td><td>“own page, have a back to home button”</td></tr>
-            <tr><td>9</td><td>Layout</td><td>“have the cards in a table/grid format like the tablet view, for desktop have it in one straight row, and in the phone have it in one straight column. get rid of any and all eyebrow tags… have the constellation have it&#x27;s own page like orion.html. no arc have it be the full card but keep the edges”</td></tr>
-            <tr><td>10</td><td>Content</td><td>“don&#x27;t need a how to play button or a logo or anything in that top left area. Have the constellations be Orion, Ursa Major, Canis Major, Capricorn, Ophiuchus, Hydra”</td></tr>
-            <tr><td>11</td><td>Visual</td><td>Shared a night-sky photo: “use this for the home page background. add the instructions back in.”</td></tr>
-            <tr><td>12</td><td>Media</td><td>Gave the photo&#x27;s Unsplash link and approved the home page.</td></tr>
-            <tr><td>13</td><td>Layout</td><td>“get rid of the back to home button. have the grid of cards on every page at the bottom. have the how to play as a pop-up not on the info side bar… sound on by default.”</td></tr>
-            <tr><td>14</td><td>Content</td><td>“don&#x27;t include the current card. cards not on the readme page. will the color of the stars reflect the actual color of the stars, like rigel is blue?”</td></tr>
-            <tr><td>15</td><td>Content</td><td>“keep gold on the cards and to start with, once star is clicked change the color to either blue, orange, yellow, or white.” and confirmed that the nav&#x27;s How to play link should open the pop-up.</td></tr>
-            <tr><td>16</td><td>Data</td><td>“use a different database for the constellations”, then: “I will give you pictures of the constellation and you base the positions off of that, and when the constellation is complete you show the artwork pictures overlaid that I give you.” (shared six pictures)</td></tr>
-            <tr><td>17</td><td>Content</td><td>“all picture are from pinterest or google gemini, cygnus is replacing ophiuchus, all picture are free to use don&#x27;t worry about it.”</td></tr>
-            <tr><td>18</td><td>Branding</td><td>“get rid of the tab icon and any mention of star lines name, Star lines: learn the night sky.. should just be home.”</td></tr>
-              </tbody>
-            </table>
-          </div>
+		<!-- 2. PROMPTS -->
+		<section class="card">
+			<h2>Prompts I used</h2>
+			<ol class="prompts">
+				<li>[Describe what you asked or shared]
+					<span class="prompt">[Paste the prompt you used]</span>
+				</li>
+				<li>[Describe what you asked or shared]
+					<span class="prompt">[Paste the prompt you used]</span>
+				</li>
+				<li>[Describe what you asked or shared]
+					<span class="prompt">[Paste the prompt you used]</span>
+				</li>
+			</ol>
+		</section>
 
-          <h2>What the AI recommended, and what I decided</h2>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th scope="col">Recommendation</th><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
-              <tbody>
-            <tr><td>Ten project concepts (nature journal, café game, interactive story, garden planner, museum, packing puzzle, ambient mixer and more). The AI suggested a nature journal, pocket museum or packing puzzle as strongest.</td><td><span class="decision">Modified</span></td><td>I picked the Constellation Builder instead because it is educational, visual, and fits a portfolio.</td></tr>
-            <tr><td>An “old star atlas” look: ink-blue sky, cream parchment panels, Fraunces and Source Sans 3 fonts, one amber accent.</td><td><span class="decision">Accepted</span></td><td>It suited the subject and every text colour pair passed WCAG AA contrast.</td></tr>
-            <tr><td>A separate Star Atlas page of cards and a single game page.</td><td><span class="decision">Modified</span></td><td>I turned the constellations into tarot-style cards on the home page that open the game.</td></tr>
-            <tr><td>A shooting star when a constellation is finished.</td><td><span class="decision">Rejected</span></td><td>I wanted a calmer finish: just the figure and its name fading in.</td></tr>
-            <tr><td>A fanned spread of cards on desktop with an arched sky window on each card.</td><td><span class="decision">Rejected</span></td><td>I preferred a straight row (desktop), 3 × 2 grid (tablet) and single column (phone), and a full sky face with the gold edges kept.</td></tr>
-            <tr><td>Small uppercase “eyebrow” labels above headings, and a logo in the top-left corner.</td><td><span class="decision">Rejected</span></td><td>They added clutter; I removed them from every page.</td></tr>
-            <tr><td>A game page per constellation (orion.html and so on) with a Back to home button.</td><td><span class="decision">Modified</span></td><td>I kept one page per constellation but replaced the back button with the other five cards at the bottom of each page.</td></tr>
-            <tr><td>Six constellations: Orion, Ursa Major, Cassiopeia, Cygnus, Lyra, Scorpius.</td><td><span class="decision">Modified</span></td><td>I chose Orion, Ursa Major, Canis Major, Capricornus, Ophiuchus and Hydra, and later swapped Ophiuchus for Cygnus to match my artwork.</td></tr>
-            <tr><td>Instructions inside the information panel, plus a separate help page.</td><td><span class="decision">Modified</span></td><td>Instructions became a How to play pop-up, opened from the nav, the toolbar, and automatically on the first visit.</td></tr>
-            <tr><td>On phones, an information sheet sliding up over the game.</td><td><span class="decision">Rejected</span></td><td>The AI itself recommended stacking the panel under the sky instead, because long myths are easier to read in a normal scrolling page. I agreed.</td></tr>
-            <tr><td>Show each star&#x27;s real colour, measured from its temperature.</td><td><span class="decision">Modified</span></td><td>Stars start gold and change to blue, white, yellow or orange the first time they are selected. The cards stay gold so the deck matches.</td></tr>
-            <tr><td>A completion chime, muted by default.</td><td><span class="decision">Modified</span></td><td>The AI generated an original chime so there is nothing to license; I turned sound on by default.</td></tr>
-            <tr><td>Darken the night-sky photo behind text and add a credit for the photographer.</td><td><span class="decision">Accepted</span></td><td>It keeps the headings readable and credits Alex Lanting on Unsplash.</td></tr>
-            <tr><td>Star positions measured from catalogue coordinates.</td><td><span class="decision">Modified</span></td><td>I gave the AI my own constellation pictures instead. It found the stars in each picture, cut out the figure, and fades the artwork in when the constellation is complete.</td></tr>
-            <tr><td>A site name, “Star Lines”, in the page titles, and a star icon in the browser tab.</td><td><span class="decision">Rejected</span></td><td>I wanted plain page titles (Home, Readme and each constellation&#x27;s name) and no tab icon.</td></tr>
-            <tr><td>Accessibility: every star is a keyboard button, a polite live region announces each move, taps reach the nearest star, Hydra scrolls sideways on phones, Start over asks for confirmation, and all motion respects reduced-motion settings.</td><td><span class="decision">Accepted</span></td><td>These make the game playable without a mouse and on small screens.</td></tr>
-              </tbody>
-            </table>
-          </div>
+		<!-- 3. RECOMMENDATIONS -->
+		<section class="card">
+			<h2>Summary of the AI&rsquo;s recommendations</h2>
 
-          <h2>How I evaluated the recommendations</h2>
-          <p>For each step, the AI showed me screenshots at desktop, tablet and phone widths before anything was built. I compared them with the project requirements (six distinct animations, four distinct interactive effects, two breakpoints, accessible controls) and with how I wanted the site to feel, then accepted, changed or rejected each idea.</p>
-          <p class="to-write">Add your own words here: what you looked for in each mock-up, any idea you were unsure about, and how you tested the finished site yourself.</p>
+			<h3>[Topic heading]</h3>
+			<ul class="bullets">
+				<li>[Recommendation]</li>
+				<li>[Recommendation]</li>
+				<li>[Recommendation]</li>
+			</ul>
 
-          <h2>Tests and edge cases the AI suggested</h2>
-          <ul>
-          <li>Play a whole constellation using only the keyboard (Tab, Enter, Esc).</li>
-          <li>Try a wrong pair, the same star twice, and a line that is already drawn.</li>
-          <li>Undo after finishing, then finish again; Start over and cancel, then Start over and confirm.</li>
-          <li>Check the page at 375px, 768px and 1280px wide, with no sideways scrolling of the page.</li>
-          <li>Turn on “reduce motion” in the operating system and check every state still changes.</li>
-          <li>Reload mid-game to confirm progress is saved; try a private window where storage may be blocked.</li>
-          <li>Use the browser&#x27;s Back button after a card has flipped open.</li>
-          <li>Listen with a screen reader for the star names, colours and line counts.</li>
-          </ul>
+			<h3>Breakpoints</h3>
+			<ul class="breakpoints">
+				<li>
+					<span class="bp-width">[Width]</span>
+					<div>
+						<p class="bp-type">[Type of change]</p>
+						<p>[What changes at this width]</p>
+					</div>
+				</li>
+				<li>
+					<span class="bp-width">[Width]</span>
+					<div>
+						<p class="bp-type">[Type of change]</p>
+						<p>[What changes at this width]</p>
+					</div>
+				</li>
+				<li>
+					<span class="bp-width">[Width]</span>
+					<div>
+						<p class="bp-type">[Type of change]</p>
+						<p>[What changes at this width]</p>
+					</div>
+				</li>
+			</ul>
 
-          <h2>Animations and interactive effects</h2>
-          <h3>Animated interactions</h3>
-          <ol>
-            <li><strong>Deal:</strong> on the home page the six cards slide up into place one after another.</li>
-            <li><strong>Open a card:</strong> the chosen card flips over and grows before its constellation page opens.</li>
-            <li><strong>Colour reveal:</strong> a selected star fades from gold to its real colour.</li>
-            <li><strong>Line drawing:</strong> each correct pair draws a line from the first star to the second.</li>
-            <li><strong>Wrong pair:</strong> the star shakes and a message slides up, then slides away on its own.</li>
-            <li><strong>Completion:</strong> the lines brighten, and the constellation's artwork and name fade in.</li>
-            <li><strong>Read the full myth:</strong> the rest of the story expands and collapses.</li>
-            <li><strong>Pop-ups and phone menu:</strong> How to play and Start over fade and rise in; the phone menu drops down.</li>
-          </ol>
-          <h3>Hover, focus and interactive effects</h3>
-          <ol>
-            <li><strong>Cards</strong> lift and their frames turn gold on hover or keyboard focus.</li>
-            <li><strong>Stars</strong> grow and show a tooltip with their name, colour and brightness on hover or focus.</li>
-            <li><strong>Hint</strong> dims finished stars and makes the next star glow.</li>
-            <li><strong>Navigation links</strong> grow an underline on hover or focus, and the current page keeps it.</li>
-            <li><strong>Toggle buttons</strong> (Hint, Sound) fill in when switched on.</li>
-          </ol>
+			<h3>[Topic heading]</h3>
+			<ul class="bullets">
+				<li>[Recommendation]</li>
+				<li>[Recommendation]</li>
+				<li>[Recommendation]</li>
+			</ul>
 
-          <h2>Responsive design</h2>
-          <ul>
-            <li><strong>Desktop (1280px and wider):</strong> cards in one row; the sky and the information panel side by side.</li>
-            <li><strong>Tablet (768&ndash;1279px):</strong> cards in a 3 &times; 2 grid; the information panel moves under the sky.</li>
-            <li><strong>Phone (under 768px):</strong> the nav becomes a menu button, cards stack in one column, toolbar buttons show icons only, the sky becomes square (taller for Orion), and Hydra's sky scrolls sideways.</li>
-          </ul>
+			<h3>[Topic heading]</h3>
+			<ul class="bullets">
+				<li>[Recommendation]</li>
+				<li>[Recommendation]</li>
+				<li>[Recommendation]</li>
+			</ul>
+		</section>
 
-          <h2>Media and credits</h2>
-          <ul>
-            <li>Background photo by <a href="https://unsplash.com/photos/a-night-sky-filled-with-lots-of-stars-fxrwJGMCz_g">Alex Lanting (@alexlanting) on Unsplash</a>, free to use under the Unsplash License.</li>
-            <li>Fonts: Fraunces and Source Sans 3, both under the SIL Open Font License (licence files are in the fonts folder).</li>
-            <li>Chime: an original sound generated for this project.</li>
-            <li>Constellation artwork: six pictures I collected from Pinterest and made with Google Gemini. The AI removed each picture's label and background, and the stars in the game are placed on the stars in each picture.</li>
-            <li>Star names, brightness and colours: approximate values for the real stars, matched by the AI to the dots in each picture. Fainter stars are best guesses.</li>
-            <li>Icons: simple line icons drawn as inline SVG for this project.</li>
-          </ul>
+		<!-- 4. EVALUATION -->
+		<section class="card">
+			<h2>How I evaluated the recommendations</h2>
+			<p>[Explain how you judged the AI&rsquo;s suggestions]</p>
+		</section>
 
-          <h2>What I learned</h2>
-          <p class="to-write">Write this section yourself: what you learned about JavaScript interaction, animation, responsive design, accessibility, and working with an AI tool.</p>
-        </div>
-      </article>
-    </div>
-  </main>
+		<!-- 5. ACCEPTED / MODIFIED / REJECTED -->
+		<section class="card">
+			<h2>Accepted, modified, or rejected</h2>
+			<ul class="decisions">
+				<li>
+					<p class="decision-rec">[Recommendation]</p>
+					<p><strong>Decision:</strong> [Accepted / Modified / Rejected]</p>
+					<p><strong>Why:</strong> [Your reason]</p>
+				</li>
+				<li>
+					<p class="decision-rec">[Recommendation]</p>
+					<p><strong>Decision:</strong> [Accepted / Modified / Rejected]</p>
+					<p><strong>Why:</strong> [Your reason]</p>
+				</li>
+				<li>
+					<p class="decision-rec">[Recommendation]</p>
+					<p><strong>Decision:</strong> [Accepted / Modified / Rejected]</p>
+					<p><strong>Why:</strong> [Your reason]</p>
+				</li>
+				<li>
+					<p class="decision-rec">[Recommendation]</p>
+					<p><strong>Decision:</strong> [Accepted / Modified / Rejected]</p>
+					<p><strong>Why:</strong> [Your reason]</p>
+				</li>
+			</ul>
+		</section>
 
-  <!-- Footer: credits for the photo, artwork, fonts and sound -->
-  <footer class="site-footer">
-    <p>Background photo by <a href="https://unsplash.com/photos/a-night-sky-filled-with-lots-of-stars-fxrwJGMCz_g">Alex Lanting on Unsplash</a>, used under the Unsplash License.</p>
-    <p>Fonts: Fraunces and Source Sans 3, SIL Open Font License. Chime sound created for this project. Constellation artwork from Pinterest and Google Gemini, supplied by the site author.</p>
-  </footer>
+		<!-- 6. TESTING -->
+		<section class="card">
+			<h2>How I tested and corrected the page</h2>
+			<p>[Describe how you tested the site]</p>
+			<p>[Describe what you fixed]</p>
+		</section>
 
-  <!-- How to play pop-up (opened from the nav, the toolbar, or on a first visit) -->
-  <dialog id="help-dialog" aria-labelledby="help-title">
-    <button class="dialog-close" type="button" data-close aria-label="Close instructions" title="Close">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    </button>
-    <h2 id="help-title">How to play</h2>
-    <ol>
-      <li>Choose a card to open its constellation.</li>
-      <li>Select a star, then a second star that belongs with it. If they're joined in the real constellation, a line appears between them.</li>
-      <li>The first time you select a star, it changes from gold to its real colour: blue, white, yellow or orange.</li>
-      <li>Draw every line to reveal the constellation's name, then read its story.</li>
-    </ol>
-    <p class="dialog-note">Stuck? Turn on <strong>Hint</strong> and the next star to try will glow.</p>
-    <p class="dialog-note" style="margin-top:8px">Keyboard: <kbd>Tab</kbd> moves between stars, <kbd>Enter</kbd> or <kbd>Space</kbd> selects one, <kbd>Esc</kbd> lets go of a selected star.</p>
-    <div class="dialog-actions">
-      <button class="btn btn-primary" type="button" data-close data-autofocus>Choose a card</button>
-    </div>
-  </dialog>
+		<!-- 7. REFLECTION -->
+		<section class="card">
+			<h2>Reflection</h2>
+			<p>[What you learned]</p>
+			<p>[What it was like working with AI]</p>
+		</section>
 
-  <script src="js/site.js"></script>
+	</main>
+
+	<footer class="readme-footer">
+	  <p class="wrap">[Your name]</p>
+</footer>
+
 </body>
 </html>
