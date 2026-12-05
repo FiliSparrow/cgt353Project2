@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Star Lines — shared behaviour (every page)
+   Shared behaviour (every page)
    --------------------------------------------------------------------------
      1. Saved progress (localStorage helpers used by every page)
      2. Phone menu: open and close the navigation
@@ -20,7 +20,7 @@
          sound: true, seenHelp: true }
      Storage can be blocked (private windows, some file:// setups), so every
      read and write is wrapped and the site still works without it. */
-  const STORAGE_KEY = "star-lines-v1";
+  const STORAGE_KEY = "constellation-cards-v1";
 
   function loadState() {
     try {
@@ -218,7 +218,7 @@
   });
 
   /* Shared with js/sky.js */
-  window.StarLines = {
+  window.ConstellationSite = {
     loadState: loadState,
     saveState: saveState,
     openDialog: openDialog,

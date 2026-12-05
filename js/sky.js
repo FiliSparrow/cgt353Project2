@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Star Lines — the constellation game (constellation pages only)
+   The constellation game (constellation pages only)
    --------------------------------------------------------------------------
    How it plays
      • Select a star, then a second star. If the pair is joined in the real
@@ -29,7 +29,7 @@
   const key = document.body.dataset.constellation;
   /* CONSTELLATIONS comes from js/constellations.js, loaded before this file */
   const data = typeof CONSTELLATIONS !== "undefined" ? CONSTELLATIONS[key] : null;
-  const shared = window.StarLines;
+  const shared = window.ConstellationSite;
   if (!data || !shared) return;
 
   const SVG_NS = "http://www.w3.org/2000/svg";

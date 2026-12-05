@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Readme · Star Lines</title>
-  <meta name="description" content="How Star Lines was planned and evaluated with AI support.">
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>Readme</title>
+  <meta name="description" content="How this site was planned and evaluated with AI support.">
   <!-- Fonts load from /fonts through css/style.css -->
   <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -34,7 +33,7 @@
     <!-- Page title on the night sky -->
     <div class="page page-title">
       <h1>Readme</h1>
-      <p>How Star Lines was planned, built and evaluated with AI support.</p>
+      <p>How this site was planned, built and evaluated with AI support.</p>
     </div>
 
     <!-- The write-up sits on cream paper for comfortable reading -->
@@ -42,7 +41,7 @@
       <article class="page">
         <div class="article">
           <h2>About the project</h2>
-          <p>Star Lines is an educational constellation game. Six tarot-style cards on the home page each open a constellation. You connect its stars, each star changes from gold to its real colour as you select it, and when every line is drawn the constellation's name appears. Each page also explains how to find the constellation in the real sky and tells the myths behind it.</p>
+          <p>This site is an educational constellation game. Six tarot-style cards on the home page each open a constellation. You connect its stars, each star changes from gold to its real colour as you select it, and when every line is drawn the constellation's name appears. Each page also explains how to find the constellation in the real sky and tells the myths behind it.</p>
 
           <h2>AI tool used</h2>
           <p>Claude, made by Anthropic, used through Claude Code. I used it to brainstorm concepts, plan the interactions, produce mock-ups for approval, review accessibility, write and test the code, and suggest test cases. I approved every step before it moved on.</p>
@@ -70,6 +69,7 @@
             <tr><td>15</td><td>Content</td><td>“keep gold on the cards and to start with, once star is clicked change the color to either blue, orange, yellow, or white.” and confirmed that the nav&#x27;s How to play link should open the pop-up.</td></tr>
             <tr><td>16</td><td>Data</td><td>“use a different database for the constellations”, then: “I will give you pictures of the constellation and you base the positions off of that, and when the constellation is complete you show the artwork pictures overlaid that I give you.” (shared six pictures)</td></tr>
             <tr><td>17</td><td>Content</td><td>“all picture are from pinterest or google gemini, cygnus is replacing ophiuchus, all picture are free to use don&#x27;t worry about it.”</td></tr>
+            <tr><td>18</td><td>Branding</td><td>“get rid of the tab icon and any mention of star lines name, Star lines: learn the night sky.. should just be home.”</td></tr>
               </tbody>
             </table>
           </div>
@@ -93,6 +93,7 @@
             <tr><td>A completion chime, muted by default.</td><td><span class="decision">Modified</span></td><td>The AI generated an original chime so there is nothing to license; I turned sound on by default.</td></tr>
             <tr><td>Darken the night-sky photo behind text and add a credit for the photographer.</td><td><span class="decision">Accepted</span></td><td>It keeps the headings readable and credits Alex Lanting on Unsplash.</td></tr>
             <tr><td>Star positions measured from catalogue coordinates.</td><td><span class="decision">Modified</span></td><td>I gave the AI my own constellation pictures instead. It found the stars in each picture, cut out the figure, and fades the artwork in when the constellation is complete.</td></tr>
+            <tr><td>A site name, “Star Lines”, in the page titles, and a star icon in the browser tab.</td><td><span class="decision">Rejected</span></td><td>I wanted plain page titles (Home, Readme and each constellation&#x27;s name) and no tab icon.</td></tr>
             <tr><td>Accessibility: every star is a keyboard button, a polite live region announces each move, taps reach the nearest star, Hydra scrolls sideways on phones, Start over asks for confirmation, and all motion respects reduced-motion settings.</td><td><span class="decision">Accepted</span></td><td>These make the game playable without a mouse and on small screens.</td></tr>
               </tbody>
             </table>

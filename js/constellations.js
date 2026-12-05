@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Star Lines — constellation data
+   Constellation data
    --------------------------------------------------------------------------
    Each constellation is traced from an artwork picture (images/*-art.png).
    Star positions were measured from the bright stars in that picture.
